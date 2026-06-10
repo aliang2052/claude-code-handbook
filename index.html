@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 中文实战手册——非程序员的 AI 生产力指南｜阿亮</title>
+<meta name="description" content="一本写给自媒体人、电商卖家和 AI 初学者的 Claude Code 实战手册。10 章 + 附录，约 5 万字，前 3 章免费试读。从装好到赚到。">
+<style>
+:root {
+  --ink: #28241d;
+  --paper: #fbf6ec;
+  --paper-deep: #f3ead8;
+  --accent: #c0531f;
+  --accent-deep: #9c3f12;
+  --accent-soft: #fdeee2;
+  --line: #e3d9c4;
+  --term-bg: #211e18;
+  --term-green: #9ece6a;
+  --term-dim: #8a8576;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+.serif { font-family: "Songti SC", "Noto Serif SC", serif; }
+
+/* ============ 顶栏 ============ */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1080px; margin: 0 auto; padding: 18px 24px;
+  font-size: 14px;
+}
+.topbar .logo { font-weight: 700; letter-spacing: 2px; }
+.topbar .logo em { color: var(--accent); font-style: normal; }
+.topbar a.buy-mini {
+  text-decoration: none; color: var(--accent-deep);
+  border: 1.5px solid var(--accent); border-radius: 999px;
+  padding: 5px 16px; font-weight: 600;
+}
+
+/* ============ HERO ============ */
+.hero {
+  max-width: 1080px; margin: 0 auto;
+  padding: 64px 24px 80px;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px;
+  align-items: center;
+}
+.kicker {
+  color: var(--accent); font-size: 13px; letter-spacing: 5px;
+  margin-bottom: 22px; font-weight: 600;
+  animation: rise .7s ease both;
+}
+h1.title {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.4; letter-spacing: 2px; font-weight: 900;
+  animation: rise .7s .08s ease both;
+}
+h1.title .mark { color: var(--accent); }
+.subtitle {
+  margin-top: 20px; font-size: 18px; color: #5c5443;
+  animation: rise .7s .16s ease both;
+}
+.hero-stats {
+  display: flex; gap: 28px; margin-top: 28px;
+  animation: rise .7s .24s ease both;
+}
+.hero-stats div { font-size: 13px; color: var(--term-dim); }
+.hero-stats strong { display: block; font-size: 22px; color: var(--ink); font-family: "Songti SC", serif; }
+.cta-row { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; animation: rise .7s .32s ease both; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: 14px 30px; border-radius: 10px; font-size: 16px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 6px 20px rgba(192, 83, 31, .35);
+}
+.btn-primary:hover { background: var(--accent-deep); transform: translateY(-2px); }
+.btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* 终端窗口 */
+.terminal {
+  background: var(--term-bg); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(40, 30, 10, .28);
+  overflow: hidden; font-family: "SF Mono", Menlo, monospace;
+  font-size: 13.5px; line-height: 1.8;
+  transform: rotate(1.2deg);
+  animation: rise .8s .3s ease both;
+}
+.term-head {
+  display: flex; gap: 7px; padding: 13px 16px;
+  background: #2b2820; border-bottom: 1px solid #393428;
+}
+.term-head i { width: 11px; height: 11px; border-radius: 50%; }
+.term-head i:nth-child(1) { background: #ff5f57; }
+.term-head i:nth-child(2) { background: #febc2e; }
+.term-head i:nth-child(3) { background: #28c840; }
+.term-body { padding: 20px 22px 26px; color: #d8d2c0; min-height: 270px; }
+.tline { opacity: 0; animation: termIn .3s ease forwards; white-space: pre-wrap; word-break: break-all; }
+.tline .p { color: var(--accent); }
+.tline .ok { color: var(--term-green); }
+.tline .dim { color: var(--term-dim); }
+.tline:nth-child(1) { animation-delay: .8s; }
+.tline:nth-child(2) { animation-delay: 2.2s; }
+.tline:nth-child(3) { animation-delay: 3.0s; }
+.tline:nth-child(4) { animation-delay: 3.7s; }
+.tline:nth-child(5) { animation-delay: 4.4s; }
+.tline:nth-child(6) { animation-delay: 5.1s; }
+.tline:nth-child(7) { animation-delay: 6.0s; }
+.cursor {
+  display: inline-block; width: 8px; height: 16px;
+  background: var(--term-green); vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes termIn { to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ============ 章节带 ============ */
+.band {
+  background: var(--ink); color: var(--paper);
+  padding: 14px 0; overflow: hidden; white-space: nowrap;
+}
+.band .scroll {
+  display: inline-block; animation: marquee 30s linear infinite;
+  font-size: 14px; letter-spacing: 2px;
+}
+.band span { margin: 0 26px; }
+.band em { color: #e8a06a; font-style: normal; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============ 通用 section ============ */
+section.block { max-width: 1080px; margin: 0 auto; padding: 90px 24px 0; }
+.sec-kicker { color: var(--accent); font-size: 13px; letter-spacing: 4px; font-weight: 700; }
+h2.sec-title {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(26px, 3.6vw, 38px); margin: 10px 0 18px; letter-spacing: 1px;
+}
+.sec-desc { color: #5c5443; max-width: 640px; }
+
+/* 写给谁 */
+.who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.who {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 30px 26px; position: relative;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.who:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(60, 45, 20, .12); }
+.who .num {
+  font-family: "Songti SC", serif; font-size: 44px; font-weight: 900;
+  color: var(--accent-soft); -webkit-text-stroke: 1.5px var(--accent);
+  line-height: 1;
+}
+.who h3 { font-size: 19px; margin: 14px 0 10px; }
+.who p { font-size: 14.5px; color: #6b6253; }
+
+/* 目录 */
+.toc-wrap { margin-top: 44px; border-top: 2.5px solid var(--ink); }
+.toc-row {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 17px 6px; border-bottom: 1px solid var(--line);
+  transition: background .15s ease, padding-left .15s ease;
+}
+.toc-row:hover { background: var(--accent-soft); padding-left: 16px; }
+.toc-row .no {
+  font-family: "Songti SC", serif; font-weight: 900; color: var(--accent);
+  min-width: 58px; font-size: 15px;
+}
+.toc-row .name { font-size: 16.5px; font-weight: 600; flex: 1; }
+.toc-row .tag {
+  font-size: 12px; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+}
+.tag.free { background: #e5efd8; color: #4a6d1f; }
+.tag.paid { background: var(--accent-soft); color: var(--accent-deep); }
+.try-cta { margin-top: 28px; text-align: center; }
+
+/* ============ 购买区 ============ */
+.buy-zone {
+  margin-top: 100px;
+  background: linear-gradient(170deg, var(--ink) 0%, #38321f 100%);
+  color: var(--paper);
+}
+.buy-inner {
+  max-width: 1080px; margin: 0 auto; padding: 90px 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+}
+.buy-left .sec-kicker { color: #e8a06a; }
+.buy-left h2 { color: var(--paper); }
+.buy-left ul { list-style: none; margin-top: 26px; }
+.buy-left li {
+  padding: 10px 0 10px 34px; position: relative; font-size: 15.5px; color: #d8d0bc;
+}
+.buy-left li::before {
+  content: "✓"; position: absolute; left: 0; top: 10px;
+  width: 22px; height: 22px; line-height: 22px; text-align: center;
+  background: var(--accent); color: #fff; border-radius: 50%; font-size: 13px;
+}
+.price-card {
+  background: var(--paper); color: var(--ink); border-radius: 20px;
+  padding: 38px 34px; box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+}
+.price-line { display: flex; align-items: baseline; gap: 14px; }
+.price-now { font-family: "Songti SC", serif; font-size: 52px; font-weight: 900; color: var(--accent); }
+.price-now small { font-size: 22px; }
+.price-was { color: #a09780; text-decoration: line-through; font-size: 18px; }
+.price-note {
+  display: inline-block; margin-top: 6px; font-size: 13px;
+  background: var(--accent-soft); color: var(--accent-deep);
+  padding: 3px 12px; border-radius: 999px; font-weight: 600;
+}
+.qr-box { text-align: center; margin: 26px 0 8px; }
+.qr-box img {
+  width: 210px; border-radius: 12px; border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(60, 45, 20, .15);
+}
+.qr-box .scan-tip { font-size: 14px; color: #6b6253; margin-top: 10px; }
+.steps { margin: 22px 0 6px; font-size: 14.5px; color: #4d452f; }
+.steps b { color: var(--accent-deep); }
+.reveal-btn {
+  width: 100%; border: none; cursor: pointer;
+  background: var(--accent); color: #fff; font-size: 17px; font-weight: 700;
+  padding: 16px; border-radius: 12px; margin-top: 14px;
+  font-family: inherit; transition: background .15s ease;
+}
+.reveal-btn:hover { background: var(--accent-deep); }
+#delivery { display: none; margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 20px; }
+#delivery.open { display: block; animation: rise .4s ease both; }
+#delivery a {
+  display: block; text-align: center; text-decoration: none;
+  border: 1.5px solid var(--accent); color: var(--accent-deep);
+  border-radius: 10px; padding: 12px; margin-bottom: 10px; font-weight: 700;
+}
+#delivery a:hover { background: var(--accent-soft); }
+#delivery .honor { font-size: 12.5px; color: #a09780; text-align: center; }
+
+/* FAQ */
+.faq-list { margin-top: 40px; max-width: 760px; }
+details {
+  border-bottom: 1px solid var(--line); padding: 6px 4px;
+}
+summary {
+  cursor: pointer; font-weight: 600; font-size: 16px; padding: 14px 0;
+  list-style: none; position: relative; padding-right: 30px;
+}
+summary::after {
+  content: "+"; position: absolute; right: 4px; top: 12px;
+  font-size: 22px; color: var(--accent); transition: transform .2s ease;
+}
+details[open] summary::after { transform: rotate(45deg); }
+details p { padding: 0 0 18px; color: #5c5443; font-size: 15px; }
+
+/* footer */
+footer {
+  margin-top: 100px; border-top: 1px solid var(--line);
+  padding: 40px 24px 60px; text-align: center;
+  font-size: 13.5px; color: #8a8071;
+}
+footer a { color: var(--accent-deep); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 40px; }
+  .terminal { transform: none; }
+  .who-grid { grid-template-columns: 1fr; }
+  .buy-inner { grid-template-columns: 1fr; padding: 64px 24px; }
+  section.block { padding-top: 64px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo serif">阿亮 · <em>AI 实战系列</em></div>
+  <a class="buy-mini" href="#buy">¥19.9 拿下</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="kicker">写给非程序员的 AI 生产力指南</div>
+    <h1 class="title">Claude Code<br>中文<span class="mark">实战</span>手册</h1>
+    <p class="subtitle">不会写代码没关系。让 AI 替你排版、写文案、做报表、剪流程——<br>这本书带你从「装好」一路走到「赚到」。</p>
+    <div class="hero-stats">
+      <div><strong>10+1</strong>章 + 附录</div>
+      <div><strong>5万</strong>字实战内容</div>
+      <div><strong>20+</strong>可直接抄的提示词</div>
+      <div><strong>前3章</strong>免费试读</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#buy">¥19.9 获取完整版</a>
+      <a class="btn btn-ghost" href="book/free.html">先免费读 3 章 →</a>
+    </div>
+  </div>
+  <div class="terminal">
+    <div class="term-head"><i></i><i></i><i></i></div>
+    <div class="term-body">
+      <div class="tline"><span class="p">❯</span> claude "把【素材】文件夹里的 36 篇笔记，<br>　 整理成一篇公众号长文，排版成 Word"</div>
+      <div class="tline"><span class="dim">● 读取 36 个文件…</span></div>
+      <div class="tline"><span class="dim">● 提炼大纲，按你的风格画像写作…</span></div>
+      <div class="tline"><span class="dim">● 生成标题 10 个，按点开率排序…</span></div>
+      <div class="tline"><span class="dim">● 排版导出 → 公众号成稿.docx</span></div>
+      <div class="tline"><span class="ok">✓ 完成。共 3812 字，耗时 4 分钟。</span></div>
+      <div class="tline"><span class="p">❯</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 滚动章节带 -->
+<div class="band"><div class="scroll">
+  <span>装好跑起来</span><em>◆</em><span>核心心法</span><em>◆</em><span>命令速查</span><em>◆</em><span>CLAUDE.md 记忆</span><em>◆</em><span>Skills 流水线</span><em>◆</em><span>MCP 外接工具</span><em>◆</em><span>自媒体实战</span><em>◆</em><span>电商三板斧</span><em>◆</em><span>5 条变现路径</span><em>◆</em><span>30 个问题排雷</span><em>◆</em>
+  <span>装好跑起来</span><em>◆</em><span>核心心法</span><em>◆</em><span>命令速查</span><em>◆</em><span>CLAUDE.md 记忆</span><em>◆</em><span>Skills 流水线</span><em>◆</em><span>MCP 外接工具</span><em>◆</em><span>自媒体实战</span><em>◆</em><span>电商三板斧</span><em>◆</em><span>5 条变现路径</span><em>◆</em><span>30 个问题排雷</span><em>◆</em>
+</div></div>
+
+<!-- 写给谁 -->
+<section class="block">
+  <div class="sec-kicker">WHO IS THIS FOR</div>
+  <h2 class="sec-title">这本书写给三种人</h2>
+  <p class="sec-desc">市面上的 Claude Code 教程几乎都是写给程序员的。这本不是——全书没有一处需要你看懂代码。</p>
+  <div class="who-grid">
+    <div class="who">
+      <div class="num">壹</div>
+      <h3>自媒体人</h3>
+      <p>公众号排版两小时、小红书一条条手写、视频脚本憋到半夜——书里第 8 章给你一条"一鱼八吃"的内容流水线，提示词直接抄。</p>
+    </div>
+    <div class="who">
+      <div class="num">贰</div>
+      <h3>电商卖家</h3>
+      <p>竞品分析、详情页文案、商品短视频分镜，第 9 章三板斧全流程教学。让 AI 替你盯品、写文案、出脚本。</p>
+    </div>
+    <div class="who">
+      <div class="num">叁</div>
+      <h3>想用 AI 多挣一份钱的人</h3>
+      <p>第 10 章拆了 5 条接单变现路径：卖什么、卖给谁、第一个客户从哪来、收多少钱——每条都讲到能直接动手。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 目录 -->
+<section class="block">
+  <div class="sec-kicker">CONTENTS</div>
+  <h2 class="sec-title">全书目录</h2>
+  <p class="sec-desc">按「装好 → 用顺 → 用深 → 赚钱」的顺序编排，前 3 章免费，读完再决定要不要买。</p>
+  <div class="toc-wrap">
+    <div class="toc-row"><span class="no">前言</span><span class="name">写给不会写代码的你</span><span class="tag free">免费</span></div>
+    <div class="toc-row"><span class="no">第 1 章</span><span class="name">Claude Code 是什么：为什么非程序员更该用它</span><span class="tag free">免费</span></div>
+    <div class="toc-row"><span class="no">第 2 章</span><span class="name">30 分钟装好跑起来：Mac 和 Windows 保姆级安装</span><span class="tag free">免费</span></div>
+    <div class="toc-row"><span class="no">第 3 章</span><span class="name">核心心法：把它当员工，不是当聊天机器人</span><span class="tag free">免费</span></div>
+    <div class="toc-row"><span class="no">第 4 章</span><span class="name">必会命令与快捷键：一张表管够</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 5 章</span><span class="name">CLAUDE.md 与记忆：让它越用越懂你（含 3 套可抄模板）</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 6 章</span><span class="name">Skills 技能系统：一句话调用整条流水线</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 7 章</span><span class="name">MCP：给 Claude 接上手和眼睛</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 8 章</span><span class="name">实战：自媒体内容流水线（提示词全部可抄）</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 9 章</span><span class="name">实战：电商场景三板斧</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">第 10 章</span><span class="name">用 Claude Code 接单变现的 5 条路径</span><span class="tag paid">完整版</span></div>
+    <div class="toc-row"><span class="no">附录</span><span class="name">排雷手册：高频问题 30 答</span><span class="tag paid">完整版</span></div>
+  </div>
+  <div class="try-cta"><a class="btn btn-ghost" href="book/free.html">先读免费的前 3 章 →</a></div>
+</section>
+
+<!-- 购买区 -->
+<div class="buy-zone" id="buy">
+  <div class="buy-inner">
+    <div class="buy-left">
+      <div class="sec-kicker">GET THE BOOK</div>
+      <h2 class="sec-title">¥19.9，少喝一杯咖啡的事</h2>
+      <ul>
+        <li>完整版 10 章 + 附录，约 5 万字，网页版 + PDF 双格式</li>
+        <li>20+ 段可直接复制的完整提示词，拿来就用</li>
+        <li>3 套 CLAUDE.md 模板：自媒体 / 电商运营 / 个人助理</li>
+        <li>手把手写出你的第一个 Skill（含完整示例文件）</li>
+        <li>v1.x 版本更新全部免费，发邮件即可领新版</li>
+        <li>读不懂、装不上？邮件答疑，48 小时内回复</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-line">
+        <div class="price-now"><small>¥</small>19.9</div>
+        <div class="price-was">¥49</div>
+      </div>
+      <div class="price-note">早鸟价 · 限前 100 位读者</div>
+      <div class="qr-box">
+        <img src="assets/wechat-pay-qr.png" alt="微信支付收款码">
+        <div class="scan-tip">微信扫一扫，支付 ¥19.9</div>
+      </div>
+      <div class="steps">
+        <b>① </b>长按或截图扫码，微信支付 ¥19.9（金额自己输入）<br>
+        <b>② </b>付款完成后，点击下面的按钮直达完整版<br>
+        <b>③ </b>建议把完整版链接收藏到浏览器书签
+      </div>
+      <button class="reveal-btn" onclick="document.getElementById('delivery').classList.add('open');this.style.display='none'">我已付款，获取完整版 →</button>
+      <div id="delivery">
+        <a href="https://aliang2052.github.io/cc-handbook-vip/read-9d27e1.html" target="_blank">📖 在线阅读完整版（手机电脑都行）</a>
+        <a href="https://aliang2052.github.io/cc-handbook-vip/Claude-Code-Handbook-9d27e1.pdf" target="_blank">⬇️ 下载 PDF 版（可打印、可传 iPad）</a>
+        <p class="honor">本书采用先付后取的信任模式。如果你还没付款就点开了——也欢迎先读，觉得值就回来扫码补上 ¥19.9，这是对原创内容最大的支持。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="block">
+  <div class="sec-kicker">FAQ</div>
+  <h2 class="sec-title">买前常见问题</h2>
+  <div class="faq-list">
+    <details>
+      <summary>我完全不懂技术，真的能学会吗？</summary>
+      <p>能。这本书的预设读者就是"没打开过终端的人"。第 2 章是逐步截图级的保姆教程，附录还有 30 个常见问题排雷。如果照着做卡住了，发邮件问，48 小时内回复。</p>
+    </details>
+    <details>
+      <summary>付款之后怎么拿到书？</summary>
+      <p>扫码付款后，点击"我已付款"按钮，会直接出现在线阅读链接和 PDF 下载链接，不需要等待、不需要加群。建议收藏链接，以后随时看。</p>
+    </details>
+    <details>
+      <summary>Claude Code 本身要花多少钱？</summary>
+      <p>Claude 官方订阅 Pro 档约 $20/月（以官网为准）。书里第 1 章和附录也讲了额度怎么省、以及预算有限时的替代方案。</p>
+    </details>
+    <details>
+      <summary>内容会更新吗？</summary>
+      <p>会。Claude Code 更新很快，本书 v1.x 的所有更新对已购读者免费——发邮件到页面底部的邮箱，备注"手册更新"即可领取最新版。</p>
+    </details>
+    <details>
+      <summary>可以开发票/报销凭证吗？</summary>
+      <p>个人数字内容暂不提供发票。付款记录截图可作为凭证，有特殊需要请邮件联系。</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p>《Claude Code 中文实战手册》 v1.0 ｜ 作者：阿亮（AI 落地的翻译官）</p>
+  <p>售后与勘误：<a href="mailto:joynik34@gmail.com">joynik34@gmail.com</a>（备注"手册"）</p>
+  <p>© 2026 阿亮 · 请勿公开传播完整版，欢迎分享免费章节</p>
+</footer>
+
+</body>
+</html>

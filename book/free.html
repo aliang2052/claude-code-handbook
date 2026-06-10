@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 中文实战手册——非程序员的 AI 生产力指南</title>
+<style>:root {
+  --ink: #2b2b2b;
+  --bg: #fffdf7;
+  --accent: #c0531f;
+  --accent-soft: #fdf0e7;
+  --line: #e8e0d2;
+  --code-bg: #f6f2ea;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 17px;
+  line-height: 2;
+  -webkit-font-smoothing: antialiased;
+}
+#cover {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffdf7 0%, #fbf4e6 100%);
+}
+#cover .kicker {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+#cover h1 {
+  font-size: 44px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+  letter-spacing: 2px;
+  border: none;
+}
+#cover .subtitle { font-size: 19px; color: #6b6357; margin-bottom: 48px; }
+#cover .byline {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 14px;
+  color: #8a8071;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  letter-spacing: 2px;
+}
+main, #TOC {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+#TOC {
+  padding-top: 64px;
+  padding-bottom: 32px;
+}
+#TOC::before {
+  content: "目 录";
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  margin-bottom: 24px;
+}
+#TOC > ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+#TOC > ul > li { border-bottom: 1px solid var(--line); }
+#TOC > ul > li > a {
+  display: block;
+  padding: 14px 4px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 17px;
+}
+#TOC > ul > li > a:hover { color: var(--accent); }
+#TOC ul ul { display: none; }
+h1, h2, h3, h4 { font-family: "PingFang SC", "Noto Sans SC", sans-serif; line-height: 1.6; }
+main h1 {
+  font-size: 30px;
+  margin: 110px 0 40px;
+  padding-top: 56px;
+  border-top: 3px solid var(--ink);
+  letter-spacing: 1px;
+}
+main h2 {
+  font-size: 22px;
+  margin: 56px 0 20px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+}
+main h3 { font-size: 18px; margin: 40px 0 14px; }
+p { margin: 0 0 22px; }
+a { color: var(--accent); }
+strong { color: #1d1d1d; }
+ul, ol { padding-left: 26px; margin-bottom: 22px; }
+li { margin-bottom: 8px; }
+blockquote {
+  margin: 32px 0;
+  padding: 20px 24px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  font-size: 16px;
+}
+blockquote p { margin-bottom: 10px; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 14.5px;
+  background: var(--code-bg);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+pre {
+  background: #2d2a24;
+  color: #f0ead8;
+  padding: 20px 22px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.7;
+  margin: 26px 0;
+}
+pre code { background: none; border: none; color: inherit; padding: 0; font-size: 14px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+th {
+  background: #f3ecdd;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--ink);
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+hr { border: none; border-top: 1px dashed var(--line); margin: 48px 0; }
+#bookend {
+  max-width: 720px;
+  margin: 100px auto 0;
+  padding: 48px 28px 80px;
+  border-top: 3px solid var(--ink);
+  font-family: "PingFang SC", sans-serif;
+  font-size: 15px;
+  color: #6b6357;
+}
+.back-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  line-height: 44px;
+  text-decoration: none;
+  font-family: sans-serif;
+  opacity: .75;
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  #cover h1 { font-size: 30px; }
+  main h1 { font-size: 24px; margin-top: 70px; }
+  pre { font-size: 13px; }
+}
+@media print {
+  .back-top { display: none; }
+  #cover { min-height: auto; padding: 120px 24px; }
+  main h1 { page-break-before: always; }
+  pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="kicker">ALIANG · AI 实战系列</div>
+  <h1>Claude Code 中文实战手册</h1>
+  <div class="subtitle">非程序员的 AI 生产力指南 · 从装好到赚到</div>
+  <div class="byline">阿亮 著 ｜ v1.0 ｜ 2026 年 6 月 ｜ 全书约 5 万字</div>
+</div>
+
+<div style="font-family:'PingFang SC',sans-serif;background:#2d2a24;color:#f0ead8;text-align:center;padding:14px 20px;font-size:14px;letter-spacing:1px;">
+免费试读版（前言 + 第 1～3 章）｜完整版共 10 章 + 附录，<a href="../index.html" style="color:#ffb27d;">点这里获取完整版 →</a></div>
+<nav id="TOC"><ul><li><a href="#sec-0">前言：写给不会写代码的你</a></li><li><a href="#sec-1">第1章 Claude Code 是什么：为什么非程序员更该用它</a></li><li><a href="#sec-2">第2章 30 分钟装好跑起来：Mac 和 Windows 保姆级安装</a></li><li><a href="#sec-3">第3章 核心心法：把它当员工，不是当聊天机器人</a></li></ul></nav>
+<main>
+<section><h1 id="sec-0">前言：写给不会写代码的你</h1>
+<p>这本手册不是给程序员看的。</p>
+<p>我是阿亮，做 AI 自媒体，也帮电商卖家做落地工具。过去一年里，问我最多的一个问题是：&quot;你那些一句话就能出图、出文章、出视频的玩法，到底是怎么搞的？&quot;</p>
+<p>答案就是 Claude Code。</p>
+<p>很多人一听&quot;Code&quot;两个字就退缩了，觉得这是程序员的玩具。这是我见过最大的误解。恰恰相反——程序员本来就会自动化，<strong>最需要这个工具的，是不会写代码、但每天被重复劳动淹没的人</strong>：要排版的公众号主、要写详情页的电商运营、要剪片子写脚本的自媒体人。</p>
+<p>网页版的 ChatGPT、Claude、豆包，本质是&quot;嘴&quot;：你问它答，答完你还得自己复制、粘贴、改格式、存文件。Claude Code 不一样，它有&quot;手&quot;：它能直接在你电脑上读文件、写文件、批量处理、上网查资料、调用其他软件。你说&quot;把这个文件夹里 200 篇文章全部排版成统一格式的 Word&quot;，它就真的干完，文件躺在文件夹里等你验收。</p>
+<p>这本手册一共 10 章加一个附录，我按&quot;装好 → 用顺 → 用深 → 赚钱&quot;的顺序排的：</p>
+<ul>
+<li><strong>第 1～3 章</strong>：搞清楚它是什么、装起来、建立正确的使用心法（这三章我放出来免费读）</li>
+<li><strong>第 4～5 章</strong>：高频命令速查、让它越用越懂你的记忆系统</li>
+<li><strong>第 6～7 章</strong>：Skills 和 MCP，从&quot;会用&quot;到&quot;用得像我一样狠&quot;的分水岭</li>
+<li><strong>第 8～9 章</strong>：自媒体和电商两条完整实战流水线，提示词全部可以直接抄</li>
+<li><strong>第 10 章</strong>：5 条接单变现路径，每条都讲到&quot;第一个客户从哪来、收多少钱&quot;</li>
+<li><strong>附录</strong>：30 个高频问题排雷</li>
+</ul>
+<p>读这本书不需要任何编程基础。你只需要一台电脑，和每天被重复工作消耗掉的那两个小时——我们把它抢回来。</p>
+<p>有问题随时找我，邮箱在书的最后。</p>
+<p>——阿亮
+2026 年 6 月</p>
+</section>
+<section><h1 id="sec-1">第1章 Claude Code 是什么：为什么非程序员更该用它</h1>
+<p>先讲个真事。</p>
+<p>去年有个做女装的朋友找我，说她店里换了 ERP 系统，旧系统导出来 500 多张商品主图，文件名全是乱码一样的东西：<code>IMG_20250312_083345.jpg</code>、<code>微信图片_20250401112233.png</code>。新系统要求文件名必须是 SKU 编号，比如 <code>NZ2025-031-红色-M.jpg</code>。她的方案是雇个兼职，对着 Excel 表一张一张手动改，预算 300 块，预计两天。</p>
+<p>我说你别雇人了，给我十分钟。我打开 Claude Code，把她那个 Excel 对照表和图片文件夹的位置告诉它，说了一句话：&quot;按这个表里的对应关系，把文件夹里的图片重命名成 SKU 格式，改之前先列出对应清单给我确认。&quot;它先扫了一遍文件夹，列出对应关系让我过目，我确认没问题，它两分钟改完了 500 多张，还顺手生成了一份改名记录的 Excel，万一改错了可以照着改回来。</p>
+<p>她当时的反应是：&quot;这不就是 ChatGPT 吗？我也有啊，它怎么不能帮我改文件？&quot;</p>
+<p>这个问题问得特别好。这一章就是要把这件事讲透：Claude Code 和你手机里那个聊天 AI，到底差在哪。</p>
+<h2>1.1 本质区别：一个只有嘴，一个有手</h2>
+<p>你平时用的网页版 ChatGPT、网页版 Claude、豆包、Kimi，不管哪一家，本质上都是同一种东西：<strong>一个被关在玻璃罩子里的聪明大脑</strong>。它知道的很多，说得头头是道，但它碰不到你的电脑。</p>
+<p>你问它&quot;500 张图片怎么批量改名&quot;，它会非常热心地教你：第一步打开某某软件，第二步写一段什么脚本，第三步……然后呢？然后你对着教程一步步自己动手，卡在第二步，截图发回去问，它再解释，你再试。来回折腾一小时，活还是你干的。</p>
+<p>Claude Code 不一样。它是 Anthropic（就是开发 Claude 大模型的那家公司）官方出的一个工具，装在你自己的电脑上。同样一个大脑，但这次<strong>它有手了</strong>。具体来说，它能干四类事：</p>
+<ol>
+<li><strong>读写你电脑上的文件。</strong> 它能打开你的 Excel 看里面的数据，能读你的 Word 文档，能新建文件、修改文件、移动文件、批量重命名。你不用复制粘贴内容给它，告诉它文件在哪就行。</li>
+<li><strong>在你的电脑上执行命令。</strong> 解压一个压缩包、把 100 个 PDF 合并成一个、把视频转成音频、装一个它需要用的小工具——这些它都能自己动手做，不用你学任何命令。</li>
+<li><strong>上网查资料。</strong> 让它查个最新的政策、对比几个产品的官网价格、抓一篇网页文章的内容，它可以直接去访问网页，把结果拿回来接着干活。</li>
+<li><strong>连接外部工具。</strong> 通过一种叫 MCP 的扩展机制（你暂时不用管这是什么的缩写），它可以连上你的浏览器、你的飞书、你的数据库。后面的章节会讲怎么玩。</li>
+</ol>
+<p>一句话总结这个区别：<strong>网页版 AI 给你的是&quot;方法&quot;，Claude Code 给你的是&quot;结果&quot;。</strong></p>
+<p>网页版说&quot;你可以这样做&quot;，Claude Code 说&quot;做完了，你看一下&quot;。</p>
+<p>对程序员来说，这是个效率工具。但对非程序员来说，这是个质变——因为&quot;方法&quot;对你没用，你缺的从来不是方法，是那双会操作电脑的手。程序员看了教程能自己写脚本，你不能。所以我一直说，这个工具表面上是给程序员做的，实际上受益最大的是不会写代码的人。</p>
+<p>还有一点很多人不知道：Claude Code 这个工具和 Claude 大模型不是一回事。工具是工具，大脑是大脑。默认情况下它用的是 Anthropic 自家的 Claude 模型，但你也可以给它换上国产模型，比如智谱的 GLM、Kimi 的模型，照样能跑。这对国内用户很重要，2.4 节会细说。</p>
+<h2>1.2 &quot;终端&quot;是什么：别被这个黑窗口吓跑</h2>
+<p>Claude Code 有一个让很多人第一眼就劝退的特点：它不是一个有按钮、有界面的软件，它跑在&quot;终端&quot;里。</p>
+<p>终端长什么样？一个黑底（或白底）的窗口，里面只有文字和一个一闪一闪的光标。很多人看到这个就觉得&quot;这是黑客用的东西，我不行&quot;。</p>
+<p>我换个说法你就不怕了。</p>
+<p>你的电脑其实一直有两种操作方式。一种是你熟悉的：用鼠标点图标、点菜单、拖文件——这叫图形界面。另一种是更古老也更直接的：<strong>打字告诉电脑你要干什么</strong>——这就是终端。终端不是什么高级功能，它就是电脑的&quot;文字版对话框&quot;，Mac 和 Windows 出厂自带，从来都在那，只是你没用过。</p>
+<p>以前用终端确实门槛高，因为电脑只听得懂命令，你想列出文件夹里的文件，得知道要打 <code>ls</code>；想删文件，得知道打 <code>rm</code>。打错一个字母它就不理你。这是过去几十年普通人不碰终端的原因。</p>
+<p>但 Claude Code 把这个门槛直接抹掉了。因为现在坐在终端里跟你对话的不是那台死板的电脑，而是 AI。你不需要会任何命令，<strong>你打中文，说人话，它听得懂</strong>。</p>
+<p>实际用起来是这样的：</p>
+<ol>
+<li>打开终端（Mac 上叫&quot;终端&quot;，Windows 上用 PowerShell，第 2 章教你怎么打开）</li>
+<li>输入 <code>claude</code>，按回车</li>
+<li>屏幕上出现 Claude Code 的欢迎界面和一个输入框</li>
+<li>你打字：&quot;桌面上有个叫&#39;素材&#39;的文件夹，帮我看看里面都有什么&quot;</li>
+<li>它回答你，然后等你下一句话</li>
+</ol>
+<p>就这么多。整个过程跟你发微信没区别，只是窗口长得朴素一点。命令是它去执行的，你只负责说需求。这也是为什么我管 Claude Code 叫&quot;装在终端里的员工&quot;——终端只是它的工位，你不需要懂工位，你只需要会说话。</p>
+<p>唯一需要适应的是：终端里没有按钮可点，一切靠打字和几个快捷键（比如按 <code>ESC</code> 可以打断它）。用半小时就习惯了，真的。</p>
+<h2>1.3 三个真实用例：看看非程序员拿它干什么</h2>
+<p>光讲概念没意思，我挑三个我身边真实发生的场景，你对照一下自己的工作。</p>
+<h3>用例一：电商卖家批量改文件名</h3>
+<p>就是开头那个故事。展开讲一下当时实际的对话长什么样。</p>
+<p>我在终端里进入她的图片文件夹，启动 Claude Code，输入：</p>
+<pre><code>这个文件夹里有500多张商品图，文件名是乱的。
+对照表在 桌面/SKU对照表.xlsx，A列是原文件名，B列是SKU编号。
+帮我把所有图片重命名成&quot;SKU编号.jpg&quot;的格式。
+改之前先把对应关系列出来给我看，我确认后你再动手。
+另外生成一份改名记录，万一要回滚。
+</code></pre>
+<p>它做的事：先读了 Excel，发现有 12 张图在对照表里找不到对应关系，<strong>主动停下来问我这 12 张怎么处理</strong>（我让它单独放进一个&quot;待处理&quot;文件夹）；然后列出前 20 条对应关系让我抽查；我说没问题，它批量执行；最后生成了 <code>改名记录.xlsx</code>。全程不到十分钟。</p>
+<p>注意一个细节：它发现对不上的图会主动问你，而不是硬着头皮乱改。这是它比传统批量改名软件强的地方——软件只会执行规则，它会处理意外。</p>
+<h3>用例二：自媒体人排版公众号文章</h3>
+<p>我自己每周要发公众号。写作我用 Markdown（一种纯文本写法），但公众号后台的格式要求一堆：标点得是全角的，英文和中文之间要有空格，小标题要统一样式，图片说明要居中……以前每篇文章发布前我要手动调 20 分钟。</p>
+<p>现在我的流程是一句话：</p>
+<pre><code>把 本周文章.md 按我的公众号排版规范处理一遍：
+中文标点统一全角，中英文之间加空格，
+删掉多余空行，每个小标题前空一行，
+检查有没有错别字，改完的内容存成新文件，别覆盖原稿。
+</code></pre>
+<p>20 分钟变 1 分钟。而且这套规范我后来写进了一个配置文件（第 3 章会讲 CLAUDE.md 这个东西），现在连规范都不用每次说，直接一句&quot;老规矩，排版&quot;就完事。</p>
+<p>如果你是做小红书、做知乎的，同理：批量给 50 篇旧笔记换新封面标题、把一篇长文拆成 10 条小红书图文的文案、统计你过去半年哪类选题数据最好——都是它一句话能接的活。</p>
+<h3>用例三：整理 Excel</h3>
+<p>这个场景几乎人人都有。我老婆在公司管行政，每个月底要把 8 个部门交上来的报销表合并成一张总表。8 张表是 8 个人做的，列的顺序不一样，有人日期写&quot;2026/5/3&quot;有人写&quot;5月3日&quot;，有人金额带&quot;元&quot;字有人不带。她以前每月花一下午对这个。</p>
+<p>Claude Code 的处理方式：</p>
+<pre><code>桌面/报销 文件夹里有8个部门的报销表，
+帮我合并成一张总表：
+1. 统一列顺序为：日期、部门、姓名、事由、金额
+2. 日期统一成 2026-05-03 这种格式
+3. 金额统一成纯数字
+4. 按部门汇总一个小计，放在第二个工作表里
+5. 哪些行数据有问题（比如金额是空的），单独列出来告诉我
+</code></pre>
+<p>它会自己写一段处理数据的代码（你看不看得懂无所谓，反正是它写它跑），几分钟出结果。重点是第 5 条——<strong>让它把可疑数据挑出来给你人工判断</strong>，而不是闷头全处理完。这是把它当员工用的关键意识，第 3 章细讲。</p>
+<p>这三个例子的共同点你看出来了吗？都不是&quot;写代码&quot;，都是<strong>重复、繁琐、有明确规则的电脑操作</strong>。这类活在每个行业里都堆成山，以前你只能手动干或者花钱请人干，现在多了第三个选项。</p>
+<h2>1.4 多少钱：订阅价格和免费额度</h2>
+<p>谈钱不伤感情，先说清楚再决定装不装。</p>
+<p>Claude Code 这个工具本身免费下载，但它背后的大脑（Claude 模型）要花钱。付费方式主要两种：</p>
+<p><strong>第一种：订阅制（推荐大多数人）。</strong></p>
+<ul>
+<li><strong>Pro 档：20 美元/月</strong>（按年付约 17 美元/月），折合人民币 150 块上下。包含网页版 Claude 的完整功能，同时可以直接在 Claude Code 里登录使用。对每天用一两个小时的轻中度用户够用。</li>
+<li><strong>Max 档：100 美元/月起</strong>，额度大约是 Pro 的 5 倍，还有 200 美元/月的更高档（约 20 倍）。重度用户、一天到晚挂着干活的人才需要。</li>
+</ul>
+<p>订阅制的额度不是无限的，是按时间窗口滚动计算的（比如每 5 小时一个额度池，用完了等刷新），另外有周上限。普通办公场景下 Pro 档一般够，真不够用了再升级不迟。</p>
+<p><strong>第二种：API 按量付费。</strong></p>
+<p>去 Anthropic 开发者平台充值，用多少扣多少。适合用量极不规律的人，但对新手不友好——计费按 token（可以粗暴理解为字数）算，新手容易心里没底。我的建议是别从这个入门。</p>
+<p><strong>免费能不能用？</strong></p>
+<p>网页版 Claude 有免费档，但 Claude Code 基本上是付费功能，免费账号即使能登录，额度也少到没法正经干活。不过有个曲线方案：前面说过 Claude Code 可以换国产模型的&quot;大脑&quot;，智谱 GLM、Kimi 等都提供了兼容接入方式，价格比官方便宜得多，有的还有免费试用额度。效果嘛，比官方模型差一些，但日常文件处理、排版、表格整理这类活完全能胜任。预算敏感的读者可以先用国产模型把工具玩熟，再决定要不要上官方订阅。</p>
+<p>最后强调一句：<strong>AI 行业的价格和政策变得很快，以上全部以官网当下信息为准</strong>，本书写作时（2026 年中）是这个行情。</p>
+<h2>1.5 为什么我说非程序员&quot;更&quot;该用它</h2>
+<p>收个尾，回答章节标题里的那个&quot;更&quot;字。</p>
+<p>程序员用 Claude Code，是从&quot;自己一小时干完&quot;提速到&quot;AI 十分钟干完&quot;，提升是几倍。</p>
+<p>而你呢？那些活你以前根本干不了——不是慢，是不会。批量处理文件你不会写脚本，整理一万行数据你只会手动复制，想做个记账小工具你只能去买现成的。Claude Code 对你的提升不是几倍，是<strong>从零到一</strong>。</p>
+<p>而且你有一个程序员没有的优势：你不挑活。程序员会嫌&quot;批量改文件名&quot;这种需求太低级，懒得伺候。你不会，因为这就是你每天真实的痛。最朴素的需求，配上一个不嫌活脏的 AI 员工，性价比反而是最高的。</p>
+<p>下一章咱们就动手，30 分钟把它装到你电脑上。</p>
+<blockquote>
+<p><strong>阿亮提醒</strong></p>
+<ol>
+<li>别先去学命令行再来用 Claude Code，顺序反了。直接装、直接用中文跟它说话，遇到不懂的概念问它本人，它比任何教程讲得都耐心。</li>
+<li>第一次拿真实文件练手前，先把重要文件备份一份，或者明确告诉它&quot;改之前先列清单给我确认&quot;&quot;输出存成新文件，别覆盖原稿&quot;。它很可靠，但好习惯要从第一天养成。</li>
+<li>订阅别一步到位上 Max。先 Pro 档（甚至先国产模型）用满两周，看 <code>/usage</code> 里的实际用量再决定升不升。价格和额度政策以官网实时信息为准，别照搬任何书和教程里的数字，包括我这本。</li>
+</ol>
+</blockquote>
+</section>
+<section><h1 id="sec-2">第2章 30 分钟装好跑起来：Mac 和 Windows 保姆级安装</h1>
+<p>这一章只干一件事：把 Claude Code 装到你电脑上，登录，说出第一句话。</p>
+<p>我带过几十个零基础的人装这个东西，统计下来，网络顺畅的情况下平均 15 分钟搞定，加上注册账号和踩坑，30 分钟封顶。你不需要懂任何原理，照着做就行。Mac 用户看 2.2，Windows 用户看 2.3，其余部分都要看。</p>
+<h2>2.1 动手前先搞清楚两件事</h2>
+<p><strong>第一件：你得有个能用的账号。</strong></p>
+<p>上一章说过，Claude Code 的&quot;大脑&quot;要付费。你有三个选择：</p>
+<ul>
+<li>已经有 Claude Pro/Max 订阅 → 直接用，什么都不用额外买</li>
+<li>还没有 → 去 <code>claude.ai</code> 注册账号并订阅 Pro（约 20 美元/月，需要一张支持外币的信用卡或通过苹果内购等方式，具体以官网为准）</li>
+<li>暂时不想花这个钱 → 先装好工具，然后接国产模型（2.4 节讲）</li>
+</ul>
+<p>账号这步可以先放着，装完工具再弄也来得及。</p>
+<p><strong>第二件：你的网络得能访问国外网站。</strong></p>
+<p>Anthropic 的服务在国内不能直接访问。如果你打算用官方模型，安装和登录过程都需要你的网络科学上网。这一点我没法替你解决，但 2.4 节会给你所有能给的方案，包括完全不需要科学上网的国产模型路线。</p>
+<p>好，开始。</p>
+<h2>2.2 Mac 安装</h2>
+<h3>第一步：打开终端</h3>
+<ol>
+<li>按 <code>Command + 空格</code> 调出聚焦搜索</li>
+<li>输入&quot;终端&quot;（或 Terminal），回车</li>
+</ol>
+<p>你会看到一个朴素的窗口，里面有一行字和一个闪烁的光标。恭喜，你这辈子第一次打开终端，后面它就是你的主力工具了。</p>
+<p>顺手做个设置：在 Dock 栏右键终端图标，选&quot;选项 → 在程序坞中保留&quot;，以后不用搜了。</p>
+<h3>第二步：一行命令安装</h3>
+<p>把下面这行复制进终端，回车：</p>
+<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>这是官方的一键安装脚本，它会自动下载 Claude Code 并配置好。等进度跑完（一般一两分钟），看到类似 <code>Installation complete</code> 的字样就成了。</p>
+<p>如果你之前折腾过 Node.js（一个程序运行环境，不知道是什么也无所谓），也可以走 npm 这条传统路线：</p>
+<pre><code class="language-bash"># 先装 Homebrew（Mac 的软件管家），装过的跳过
+/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+
+# 用 Homebrew 装 Node.js
+brew install node
+
+# 用 npm 装 Claude Code
+npm install -g @anthropic-ai/claude-code
+</code></pre>
+<p>两条路线效果一样，新手无脑选第一种，一行搞定。</p>
+<h3>第三步：验证</h3>
+<p>关掉终端窗口，重新开一个（这步别省，环境配置要重开窗口才生效），输入：</p>
+<pre><code class="language-bash">claude --version
+</code></pre>
+<p>如果蹦出来一个版本号，比如 <code>2.x.x</code>，安装成功。如果提示 <code>command not found</code>，去看 2.8 的排查表，第一条就是它。</p>
+<h2>2.3 Windows 安装</h2>
+<p>Windows 现在有原生支持了，不用像早期那样必须折腾 WSL，直接用 PowerShell 就行。</p>
+<h3>第一步：打开 PowerShell</h3>
+<ol>
+<li>按 <code>Win</code> 键，输入 <code>powershell</code></li>
+<li>在搜索结果上<strong>右键，选&quot;以管理员身份运行&quot;</strong>（这步很关键，普通方式打开后面容易报权限错误）</li>
+</ol>
+<p>蓝色或黑色的窗口弹出来，这就是 Windows 的终端。</p>
+<h3>第二步：一行命令安装</h3>
+<pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex
+</code></pre>
+<p>回车，等它跑完。</p>
+<p>如果报错说&quot;禁止运行脚本&quot;（红字，提到 execution policy），先执行这条放开限制，再重新跑安装命令：</p>
+<pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+</code></pre>
+<h3>第三步：验证</h3>
+<p>关掉 PowerShell 重开一个，输入：</p>
+<pre><code class="language-powershell">claude --version
+</code></pre>
+<p>出版本号就成功了。</p>
+<h3>关于 WSL，一句话说明</h3>
+<p>老教程会让 Windows 用户装 WSL（在 Windows 里跑一个 Linux 子系统）。现在对普通用户来说<strong>没必要</strong>，原生 PowerShell 够用了。只有一种情况你需要 WSL：你后面要干的活深度依赖 Linux 环境（比如跑某些只支持 Linux 的工具）。真到那天，让 Claude Code 自己教你装 WSL 就行，它很擅长这个。</p>
+<h2>2.4 国内网络：绕不开的话题</h2>
+<p>这节是写给国内读者的，海外读者直接跳到 2.5。</p>
+<p>国内用户会在三个环节撞墙：下载安装、登录认证、日常使用。逐个说。</p>
+<p><strong>问题一：安装命令卡住不动或者超时。</strong></p>
+<p><code>claude.ai</code> 域名国内访问不稳定。解决思路两个：</p>
+<ol>
+<li>开代理后再跑安装命令。如果你的代理软件提供了&quot;终端代理&quot;或&quot;复制终端代理命令&quot;功能，先在终端里执行它给的那几行 <code>export</code>，再跑安装。</li>
+<li>走 npm 路线 + 国内镜像。npm 的包仓库有阿里的国内镜像，速度飞快：</li>
+</ol>
+<pre><code class="language-bash">npm config set registry https://registry.npmmirror.com
+npm install -g @anthropic-ai/claude-code
+</code></pre>
+<p><strong>问题二：登录时浏览器打不开授权页面。</strong></p>
+<p>登录要跳转到 <code>claude.ai</code> 授权，这步必须能访问外网。确保浏览器的代理是通的，再回终端重试。</p>
+<p><strong>问题三：装好了、登录了，但用着用着断线报错。</strong></p>
+<p>通常是代理不稳定。可以在终端里明确指定代理（端口号换成你自己代理软件的，常见是 7890）：</p>
+<pre><code class="language-bash">export HTTPS_PROXY=http://127.0.0.1:7890
+export HTTP_PROXY=http://127.0.0.1:7890
+claude
+</code></pre>
+<p><strong>釜底抽薪的方案：换国产模型。</strong></p>
+<p>如果以上都嫌折腾，直接给 Claude Code 换个国产大脑，全程不需要科学上网。智谱（GLM）、Kimi 等厂商都提供了 Anthropic 兼容接口，专门给 Claude Code 这类工具用。大致做法是：去厂商官网开通服务、拿到一个 API Key，然后设置两个环境变量再启动：</p>
+<pre><code class="language-bash">export ANTHROPIC_BASE_URL=厂商提供的接口地址
+export ANTHROPIC_AUTH_TOKEN=你的APIKey
+claude
+</code></pre>
+<p>各家的接口地址和开通步骤以厂商官方文档为准（搜&quot;GLM Claude Code 接入&quot;或&quot;Kimi Claude Code 接入&quot;就有官方教程）。模型能力比官方 Claude 弱一些，但价格便宜一大截，干第 1 章说的那些文件处理、排版、表格活绰绰有余。</p>
+<h2>2.5 登录认证：两分钟走完</h2>
+<p>工具装好了，现在让它连上大脑。在终端输入：</p>
+<pre><code class="language-bash">claude
+</code></pre>
+<p>第一次启动会走一个引导流程：</p>
+<ol>
+<li><strong>选配色主题。</strong> 深色浅色随你，方向键选，回车确认。</li>
+<li><strong>选登录方式。</strong> 两个选项：用 Claude 账号订阅登录（Claude account with subscription），或者用开发者平台账号（Anthropic Console）按量付费。<strong>订阅用户选第一个。</strong></li>
+<li><strong>浏览器自动弹出授权页。</strong> 登录你的 Claude 账号，点授权（Authorize）。</li>
+<li><strong>拿到一串授权码，复制，粘贴回终端，回车。</strong> 有时这步是自动完成的，浏览器授权完终端直接就登录了。</li>
+<li>终端显示登录成功，然后可能还有一两个确认项（比如是否信任当前文件夹），一路回车。</li>
+</ol>
+<p>登录状态会保存在本机，<strong>这是一次性的，以后启动直接进</strong>，不用天天登录。</p>
+<h2>2.6 第一次对话：别用真实文件练手</h2>
+<p>登录成功后你就站在输入框前了。我给新手设计的第一课是这样的，跟着做：</p>
+<ol>
+<li>先退出 Claude Code（输入 <code>/exit</code> 回车，或者按两次 <code>Ctrl + C</code>）</li>
+<li>在桌面新建一个文件夹，就叫 <code>AI练习场</code></li>
+<li>在终端里进入这个文件夹再启动（<code>cd</code> 是&quot;进入某个文件夹&quot;的命令，这是本书要求你记住的唯一一个终端命令）：</li>
+</ol>
+<pre><code class="language-bash">cd ~/Desktop/AI练习场
+claude
+</code></pre>
+<p>Windows 用户对应是 <code>cd Desktop\AI练习场</code>。</p>
+<ol start="4">
+<li>现在说第一句话：</li>
+</ol>
+<pre><code>你好，介绍一下你自己，再告诉我你现在能看到哪个文件夹
+</code></pre>
+<ol start="5">
+<li>它回答之后，下达第一个真实任务：</li>
+</ol>
+<pre><code>在当前文件夹里帮我建一个 todo.md 文件，
+里面写上我这周要学会 Claude Code 的三个小目标
+</code></pre>
+<p>这时候你会看到一个重要的东西：<strong>它不会直接动手，而是弹出一个确认框</strong>，告诉你它准备创建什么文件、内容是什么，问你允不允许。方向键选 Yes，回车。然后你去文件夹里看，文件真的出现了。</p>
+<p>这个&quot;它请示、你批准&quot;的机制就是权限系统，是 Claude Code 安全感的来源，第 3 章重点讲。</p>
+<p>为什么要在专门的练习文件夹里启动？因为 <strong>Claude Code 默认以&quot;你启动它时所在的文件夹&quot;为工作范围</strong>。在练习场里启动，它的活动范围就是练习场，你可以放心大胆地让它随便折腾。这个习惯保持下去：以后干什么项目，就在什么文件夹里启动它。</p>
+<h2>2.7 装好后必做的 3 个设置</h2>
+<p>趁热打铁，花五分钟做三个设置，后面能省大量麻烦。</p>
+<p><strong>设置一：把界面语言换成中文，顺手确认默认模型。</strong></p>
+<p>输入 <code>/config</code> 回车，进入设置面板，方向键移动：</p>
+<ul>
+<li>找到 <strong>Language</strong>，改成中文。之后它的界面提示和回复风格都会更照顾中文用户。</li>
+<li>看一眼默认模型。一般默认是 Sonnet（性价比款），新手保持默认就好，别上来就切最贵的 Opus。</li>
+</ul>
+<p><strong>设置二：解决&quot;打字换行&quot;问题。</strong></p>
+<p>终端里按回车是直接发送，想在一条消息里换行写多行内容会很别扭。输入：</p>
+<pre><code>/terminal-setup
+</code></pre>
+<p>它会自动帮你配置好 <code>Shift + 回车</code> 换行。写长指令的时候你会感谢这个设置。</p>
+<p><strong>设置三：建一份全局&quot;员工手册&quot;。</strong></p>
+<p>直接对它说：</p>
+<pre><code>帮我创建全局记忆文件 ~/.claude/CLAUDE.md，写入以下规则：
+1. 永远用中文回复我
+2. 我是非程序员，解释问题不要用编程术语，用大白话
+3. 修改或删除我的文件之前，必须先列出清单让我确认
+</code></pre>
+<p>这个文件是它每次启动都会读的长期记忆，相当于员工入职手册。你以后所有的个人偏好都可以往里加，第 3 章会深入讲它的玩法。</p>
+<h2>2.8 常见报错排查表</h2>
+<p>装的过程中遇到问题，先查这张表。查不到的，把报错信息原样复制去问网页版 Claude 或任何 AI，这类问题它们都能解决。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>claude: command not found</code>（Mac）/ <code>无法识别 claude</code>（Win）</td>
+<td>安装后没重开终端，或环境变量没生效</td>
+<td>关掉终端窗口重新打开再试；还不行就重跑一遍安装命令</td>
+</tr>
+<tr>
+<td>安装命令卡住、转圈、超时</td>
+<td>网络访问不到国外服务器</td>
+<td>开代理重试，或走 npm 国内镜像路线（见 2.4）</td>
+</tr>
+<tr>
+<td>npm 安装报 <code>EACCES</code> 权限错误</td>
+<td>没有写入权限</td>
+<td>Mac 在命令前加 <code>sudo </code>（会要求输开机密码，输入时屏幕不显示是正常的）；Win 用管理员身份开 PowerShell</td>
+</tr>
+<tr>
+<td>Windows 红字报&quot;禁止运行脚本&quot;</td>
+<td>PowerShell 默认安全策略</td>
+<td>执行 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> 后重试</td>
+</tr>
+<tr>
+<td>登录时浏览器打不开授权页</td>
+<td>网络问题</td>
+<td>确认能正常打开 <code>claude.ai</code> 网站后重试；手动复制终端里显示的链接到浏览器打开</td>
+</tr>
+<tr>
+<td>授权后终端没反应/授权码无效</td>
+<td>复制时带了多余空格，或超时</td>
+<td>重新走一遍 <code>/login</code>，粘贴授权码时注意别带空格</td>
+</tr>
+<tr>
+<td>提示 <code>Credit balance is too low</code></td>
+<td>登录方式选错了，走了按量付费的 Console 账号但没充值</td>
+<td>输入 <code>/login</code> 重新登录，选&quot;Claude account with subscription&quot;那个选项</td>
+</tr>
+<tr>
+<td>提示 Node 版本过低</td>
+<td>走 npm 路线但 Node.js 太老</td>
+<td><code>brew install node</code> 升级（Mac），或去 Node 官网装新版（需 18 以上）</td>
+</tr>
+<tr>
+<td>用一会儿就断线、请求失败</td>
+<td>代理不稳定</td>
+<td>见 2.4 的代理设置，或考虑国产模型方案</td>
+</tr>
+<tr>
+<td>中文显示乱码（Win）</td>
+<td>终端编码问题</td>
+<td>改用 Windows Terminal（微软商店免费下载），体验比老 PowerShell 窗口好得多</td>
+</tr>
+</tbody></table>
+<p>到这里，你的电脑上已经有一个随叫随到的 AI 员工了。下一章讲最重要的事：怎么给它布置任务，它才能给你干出活来。</p>
+<blockquote>
+<p><strong>阿亮提醒</strong></p>
+<ol>
+<li>安装路上随便哪步卡住了，别自己硬猜，把终端里的报错信息<strong>整段复制</strong>去问 AI（网页版的就行），告诉它&quot;我在装 Claude Code 时遇到这个错&quot;。装环境这种事，AI 解决得比 99% 的教程快。</li>
+<li>Windows 用户强烈建议去微软商店装个免费的 Windows Terminal 当日常终端，老款 PowerShell 窗口对中文和表情符号的显示一言难尽。</li>
+<li>国内用户做个心理建设：网络问题占新手所有问题的八成。如果你折腾代理超过半小时还没通，别死磕，先用国产模型方案把工具跑起来，把本书后面的内容学完，回头再优化网络不迟。工具用熟比模型顶配重要。</li>
+</ol>
+</blockquote>
+</section>
+<section><h1 id="sec-3">第3章 核心心法：把它当员工，不是当聊天机器人</h1>
+<p>工具装好了，这一章不教任何新命令，教的是比命令重要十倍的东西：<strong>用它的姿势</strong>。</p>
+<p>我观察过很多新手，工具装得好好的，用两天就放弃了，理由是&quot;感觉也没多厉害&quot;。我去看他们的对话记录，发现问题出奇一致：他们在用聊天机器人的方式使唤一个员工。对着员工聊天，员工当然给不出活。</p>
+<p>什么叫聊天机器人式用法？&quot;帮我整理一下这些文件&quot;——说完就完了。什么叫员工式用法？往下看。</p>
+<h2>3.1 指令公式：目标 + 材料 + 验收标准</h2>
+<p>你招过员工或者带过实习生的话，肯定懂一个道理：活交代得越清楚，返工越少。对 Claude Code 一模一样。我总结了一个万能公式，所有任务都往里套：</p>
+<p><strong>目标（要什么结果）+ 材料（原料在哪、背景是什么）+ 验收标准（做成什么样算合格）。</strong></p>
+<p>直接看对比。坏指令：</p>
+<pre><code>帮我整理一下销售数据
+</code></pre>
+<p>这句话员工没法干：哪个文件？整理成什么样？放哪？它只能猜，猜错了你不满意，再来一轮，时间全耗在拉扯上。</p>
+<p>好指令：</p>
+<pre><code>目标：把5月的销售流水整理成一份月报
+材料：数据在 桌面/5月流水.xlsx，第一个工作表，
+     其中&quot;退款&quot;状态的订单不算业绩
+验收标准：
+1. 输出一个新文件 5月销售月报.xlsx，别动原文件
+2. 按商品类目汇总销售额和单量，从高到低排
+3. 算出客单价，保留两位小数
+4. 数据对不上或者有空值的行，单独列一个&quot;异常&quot;工作表
+</code></pre>
+<p>同一个任务，第二种写法基本一次过。多打的这几行字，省的是后面三轮返工。</p>
+<p>几个实操细节：</p>
+<ul>
+<li><strong>材料要给路径，不要靠描述。</strong> &quot;我桌面上那个表&quot;不如 <code>桌面/5月流水.xlsx</code> 准确。更省事的办法：直接把文件拖进终端窗口，路径会自动粘贴进去。</li>
+<li><strong>验收标准里写&quot;负面清单&quot;。</strong> 比如&quot;别动原文件&quot;&quot;不要改我的标题格式&quot;&quot;不确定的地方先问我&quot;。员工不知道你的雷区在哪，你得画出来。</li>
+<li><strong>拿不准怎么描述需求？让它反问你。</strong> 在指令最后加一句&quot;开始前，把你不确定的地方先问清楚&quot;，它会像靠谱乙方一样跟你对需求。这招对模糊任务特别管用。</li>
+</ul>
+<p>写指令不用讲究文笔，错别字都无所谓，它看得懂。关键是信息量：你脑子里关于这个任务的隐藏前提，倒出来多少，它就少猜多少。</p>
+<h2>3.2 上下文：理解它为什么会&quot;失忆&quot;</h2>
+<p>用了几天你一定会撞上一个现象：聊得好好的，它突然变笨了，或者你昨天交代的事它今天完全不记得。新手第一反应是&quot;这 AI 不行&quot;，其实是你不了解它的记忆机制。</p>
+<p><strong>AI 的记忆就是一张工位桌面。</strong> 每轮对话里，你说的话、它的回答、它读过的文件内容，全摊在这张桌子上，它每次开口前都要把整张桌子扫一遍。这张桌子在行话里叫&quot;上下文&quot;（context），它有一个致命特点：<strong>面积有限</strong>。</p>
+<p>由此推出三件你必须知道的事：</p>
+<p><strong>第一，桌子会满。</strong> 一个会话聊得越久、它读的文件越多，桌子越满。满到一定程度，要么放不下新东西，要么它开始顾此失彼——你会感觉它&quot;变笨了&quot;，忘了你十分钟前定的规矩。这不是它能力下降，是桌子上太乱了。</p>
+<p><strong>第二，换个会话等于换张新桌子。</strong> 你关掉重开，或者新建会话，桌面清空。昨天聊的东西它一概不知。所以&quot;我昨天不是跟你说过吗&quot;这种话对它没有意义——昨天那张桌子已经撤了。</p>
+<p>知道了原理，对策就清晰了，三个命令：</p>
+<ul>
+<li><strong><code>/clear</code>：彻底清桌。</strong> 一个任务干完了，开始下一个不相关的任务之前，输入 <code>/clear</code>。旧任务的资料全清走，它轻装上阵。这是我使用频率最高的命令，<strong>任务边界处必清</strong>，能同时换来更聪明的表现和更省的额度。</li>
+<li><strong><code>/compact</code>：整理桌面。</strong> 任务还没完但桌子快满了（界面上能看到上下文占用提示），<code>/compact</code> 会让它把之前的对话提炼成摘要，腾出空间，重点还在。现在快满时它会自动做这件事，但你也可以手动触发，还能指定保留重点，比如 <code>/compact 保留所有关于排版规范的决定</code>。</li>
+<li><strong><code>/resume</code>：找回昨天那张桌子。</strong> 昨天干了一半的活今天接着干？启动后输入 <code>/resume</code>，从历史会话列表里选中昨天那个，桌面原样恢复，不用重新交代背景。</li>
+</ul>
+<p><strong>第三，真正的长期记忆要写进&quot;员工手册&quot;。</strong> 有些东西你不想每次都重复交代——你的行业背景、文件命名习惯、排版规范、&quot;改文件前必须先确认&quot;这种铁律。这类内容写进 <code>CLAUDE.md</code> 文件（第 2 章已经建过全局那份），它每次启动都会先读一遍。项目文件夹里还可以放一份项目专属的，在项目目录里输入 <code>/init</code> 它会自动生成。一句话区分：<strong>对话里的记忆是临时工位，CLAUDE.md 是入职手册。</strong> 重要的规矩进手册，别指望临时工位。</p>
+<p>补充一个省钱小技巧：发现它理解偏了、开始干错方向了，立刻按 <code>ESC</code> 打断，别等它说完。越早打断，浪费的额度越少，桌子上的垃圾也越少。</p>
+<h2>3.3 权限模式：你想要一个事事请示的员工，还是放手干的员工</h2>
+<p>第 2 章第一次对话时你已经见过了：它每次要动你的文件、要执行命令，都会弹确认框请示你。这是默认模式，也是新手该待的模式。但请示多了确实烦——一个二十步的任务，你要按二十次 Yes。</p>
+<p>Claude Code 给了几档信任级别，按 <code>Shift + Tab</code> 循环切换，当前模式显示在输入框下方：</p>
+<p><strong>第一档：默认模式（每次确认）。</strong> 读文件不用问，但写文件、执行命令，每一步都请示。最安全，最啰嗦。新手期、处理重要文件、在新项目里摸底时用这档。</p>
+<p><strong>第二档：Accept Edits（自动接受编辑）。</strong> 文件读写放行，不再逐个确认，但执行系统命令、装软件这类大动作还是要请示。日常干活的主力档位，效率和安全的平衡点。</p>
+<p><strong>第三档：Plan 模式（只动嘴不动手）。</strong> 这档反着来：它<strong>什么都不执行</strong>，只研究和出方案。复杂任务先切到 Plan 模式，让它把计划列出来，你们俩把方案掰扯清楚，确认后它再开工。相当于先开个需求会再干活。</p>
+<p><strong>第四档：Bypass Permissions（完全放权）。</strong> 所有权限一路绿灯，不再有任何确认框。也可以启动时直接用 <code>claude --dangerously-skip-permissions</code> 进入（命令里那个单词就是&quot;危险地&quot;）。效率最高，风险也真实存在——它有权安装、删除、修改任何东西。</p>
+<p>我自己的真实用法：日常在放权模式干活，因为确认疲劳是真的烦，而且这么久它没给我闯过祸。<strong>但我不建议你第一个月碰这一档。</strong> 路径是这样走的：第一周用默认模式，认真看它每个请示，搞懂它都在干什么；第二三周切 Accept Edits；等你对它的行事风格有了手感、也养成了备份和&quot;输出存新文件&quot;的习惯，再考虑放权。信任是处出来的，不是上来就给的。</p>
+<p>另外记住一个对应关系：<strong>复杂任务，先 Plan 后执行</strong>。方案阶段多费的十分钟，比执行到一半发现方向错了再推倒重来便宜得多。</p>
+<h2>3.4 怎么布置一个多步骤任务，以及怎么验收</h2>
+<p>单步任务套 3.1 的公式就够了。但真正值钱的是多步骤任务——比如&quot;把我过去一年的 200 篇公众号文章整理成一本电子书初稿&quot;。这种活直接一句话甩过去，大概率得到一坨不可用的东西。正确的姿势分四步，跟管理一个项目一模一样。</p>
+<p><strong>第一步：先开需求会（Plan 模式）。</strong></p>
+<p>按 <code>Shift + Tab</code> 切到 Plan 模式，把任务完整说一遍，用上&quot;目标 + 材料 + 验收标准&quot;，最后加一句：&quot;先给我一个分阶段的执行计划，每个阶段说清楚产出物是什么，不确定的地方问我。&quot;</p>
+<p>它会回你一个方案。<strong>认真看，别扫一眼就同意。</strong> 方案里跟你想的不一样的地方，现在提：分类逻辑不对、想先出三篇样章看看效果……在方案阶段改，成本是一句话；在执行完改，成本是返工。</p>
+<p><strong>第二步：拆阶段执行，别一口吃完。</strong></p>
+<p>方案确认后，让它一个阶段一个阶段来，每个阶段结束停下来给你看产出。比如：</p>
+<pre><code>按确认的方案开始。先只做第一阶段：扫描全部文章，
+输出分类清单（categories.md）。做完停下来，我检查后再继续。
+</code></pre>
+<p>为什么不让它一口气跑完？两个原因。其一，早期阶段的小偏差会被后续阶段放大，第一阶段分类分歪了，后面全歪。其二，3.2 讲过的桌面问题——超长任务一口气干，上下文很快撑满，越到后面质量越差。分阶段干，每个阶段之间你还有机会 <code>/compact</code> 或者整理战场。</p>
+<p><strong>第三步：验收要动手抽查，别全信汇报。</strong></p>
+<p>每个阶段它都会给你一段漂亮的完成汇报。<strong>汇报不等于事实。</strong> AI 偶尔会出现&quot;嘴上说做了、实际没做全&quot;或者做错了自己没发现的情况。我的验收三板斧：</p>
+<ol>
+<li><strong>让它自证。</strong> &quot;把你刚才生成的分类清单里，每个分类下随机贴 3 个标题出来给我看。&quot;</li>
+<li><strong>自己开文件抽查。</strong> 重点查数量（200 篇是不是都在）、查边界情况（最早的那篇、标题带特殊符号的那篇有没有处理对）。</li>
+<li><strong>让它自查。</strong> &quot;对照我们最开始定的验收标准，逐条检查你完成了没有，列一个核对表。&quot;它自查能发现相当一部分问题。</li>
+</ol>
+<p><strong>第四步：发现问题，反馈要具体。</strong></p>
+<p>验收不合格，别说&quot;不对，重做&quot;。说：&quot;第 3 类里有 5 篇其实属于第 1 类，比如《xxx》这篇，因为它讲的是 yyy。按这个口径重新过一遍第 3 类。&quot;——你给员工反馈也是这么给的，对吧？具体的反馈它一次就能改对，模糊的反馈只会让它换个姿势猜。</p>
+<p>整套流程跑下来你会发现，你在做的事情就是一个小项目经理：定需求、审方案、盯里程碑、验收、给反馈。<strong>Claude Code 时代，普通人最值钱的技能不是技术，是把活说清楚、把关把住的能力。</strong> 这个能力你在自己的本行里早就有了。</p>
+<h2>3.5 新手最常犯的 5 个错误</h2>
+<p>最后把我见过的高频翻车现场列出来，每一条都有真人原型。</p>
+<p><strong>错误一：当搜索引擎用。</strong> 装了 Claude Code，天天问它&quot;什么是私域流量&quot;&quot;帮我写条朋友圈文案&quot;。这些活网页版 AI 干得一样好还更便宜。Claude Code 的价值在&quot;动手&quot;：碰文件、跑流程、连工具。判断标准很简单——<strong>如果这个任务不涉及你电脑上的任何文件和操作，那就不该浪费 Claude Code 的额度。</strong></p>
+<p><strong>错误二：在错误的文件夹里启动。</strong> 在整个用户主目录甚至桌面根上启动，让它&quot;找一下我那个表格&quot;，它扫半天，又慢又费额度，还容易找错。正确做法第 2 章说过：<strong>为每件事建一个专属文件夹，把相关材料放进去，在那个文件夹里启动。</strong> 工位收拾干净，员工效率翻倍。</p>
+<p><strong>错误三：一个会话从周一用到周五。</strong> 所有任务挤在一个会话里，上下文堆满了排版的规矩、表格的数据、上周的闲聊，它越来越糊涂，你越来越烦躁。记住口诀：<strong>换任务，先 <code>/clear</code>。</strong></p>
+<p><strong>错误四：从不验收，出了错怪 AI。</strong> 它生成的报表直接转发给老板，数字错了才发现。AI 是高水平员工，不是不会犯错的神。凡是要交出去的东西、要花钱的决定、要删除的操作，<strong>人必须过最后一道眼</strong>。3.4 的验收三板斧不是可选项。</p>
+<p><strong>错误五：把重要的规矩只说一遍。</strong> 周一告诉它&quot;我们公司文件名一律用日期开头&quot;，周三换了个会话又乱了，于是觉得&quot;这 AI 记性真差&quot;。复习 3.2：会话里的话是临时记忆，<strong>反复要用的规矩，写进 CLAUDE.md</strong>。我的习惯是每次发现自己第二次重复同一个要求，就立刻说一句&quot;把这条规则加进 CLAUDE.md&quot;，让它自己记进手册。</p>
+<p>这五条错误有个共同根源：还是把它当成了那个玻璃罩子里的聊天机器人。从今天起换个心智模型——你雇了一个能力很强、不知疲倦、但需要清晰指令和验收把关的员工。你出脑子和判断，它出手。</p>
+<p>心法讲完了。从下一章开始，咱们进入实战，把这套心法用在一个个真实场景上。</p>
+<blockquote>
+<p><strong>阿亮提醒</strong></p>
+<ol>
+<li>觉得它&quot;变笨了&quot;，九成不是模型的问题，是上下文脏了。先 <code>/clear</code> 再重新交代任务，大概率&quot;智商&quot;就回来了。这招能解决新手期一半的疑难杂症。</li>
+<li>放权模式（bypass permissions）再爽，也要守住两条底线：重要资料定期备份；让它处理重要文件时，验收标准里永远写上&quot;输出存成新文件，不要覆盖原件&quot;。</li>
+<li>给它布置任务前，自问一句：这活我交给一个第一天入职的聪明实习生，凭我现在这几句话，他能干对吗？不能的话，缺什么信息就补什么。这一问养成习惯，你的指令水平就超过 80% 的用户了。</li>
+</ol>
+</blockquote>
+</section>
+
+</main>
+<div id="bookend">
+  <p><strong>版权与售后</strong></p>
+  <p>本书为付费数字产品，版权归作者「阿亮」所有。请勿公开传播完整版；欢迎把免费试读章节分享给朋友。</p>
+  <p>购买后有任何问题（无法阅读、内容勘误、版本更新），发邮件到 <a href="mailto:joynik34@gmail.com">joynik34@gmail.com</a>，备注"手册"，48 小时内回复。购买者可免费获得 v1.x 的所有更新。</p>
+</div>
+<a class="back-top" href="#cover" title="回到顶部">↑</a>
+
+</body>
+</html>
